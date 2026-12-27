@@ -17,7 +17,7 @@ export const clientFiles = [
     period: '2025 to now',
     via: 'Through a software consultancy',
     points: [
-      'Built and maintain its web and mobile frontend (463 of its 465 commits), with unit and end-to-end tests and CI that ship a build to each of seven tenant deployments.',
+      'Built and maintain its web and mobile frontend (463 of its 465 commits), with unit and end-to-end tests and one codebase serving seven tenant sites.',
       'Documented the database engine that computes statutory tax and social insurance deductions, so changes to it can be reviewed.',
       'Wrote the product and requirements specs, a 54-finding production readiness audit, an authorisation gap analysis and a capacity assessment.',
     ],

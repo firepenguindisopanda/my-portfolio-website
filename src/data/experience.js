@@ -64,7 +64,7 @@ export const workExperiences = [
     items: [
       {
         type: 'task',
-        text: 'Built and maintain the frontend of a payroll and HR platform used in several Caribbean countries, shipped by CI to seven tenant deployments.',
+        text: 'Built and maintain the frontend of a payroll and HR platform used in several Caribbean countries, with one codebase serving seven tenant sites.',
       },
       {
         type: 'task',
