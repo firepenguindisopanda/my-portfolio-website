@@ -590,7 +590,7 @@ export const projects = [
   },
   {
     id: 'bi-automatic-reporting',
-    highlight: 'Takes a URL and produces a researched business analysis as PDF and DOCX. Each stage gets two scores (a deterministic contract check and an LLM critic), and prompt changes have to pass a 7-fixture eval harness.',
+    highlight: 'Takes a URL and produces a researched business analysis as PDF and DOCX. Each stage gets two scores (a deterministic contract check and an LLM critic), and prompt changes have to pass a 16-case eval harness.',
     primaryTech: ['FastAPI', 'React 19', 'LangChain', 'NVIDIA NIM'],
     // Captured with the model configuration panel open, so the eight pipeline
     // stages and their per-stage model routing are visible rather than just an
@@ -598,7 +598,7 @@ export const projects = [
     screenshot: biReportingShot,
     title: 'Automated BI Reporting System',
     shortDescription: 'A business intelligence tool that scrapes a target site, runs a nine-stage analysis pipeline with LLMs, and emails PDF + DOCX reports, with per-stage quality scoring, SSE progress, and an offline eval harness that fails the build on regression.',
-    description: 'A full-stack BI app (FastAPI + React 19). Most of the work went into measuring whether the LLM output is any good. Nine canonical pipeline stages each record duration, model, prompt version, attempts and token usage to a job_stages table, and carry two independent quality scores: a deterministic completeness score against a per-stage contract, and an optional LLM critic confidence score that triggers a targeted re-run below threshold. The agent runtime replaces six duplicated agent classes with one spec plus a runner whose retry ladder distinguishes parse failures (repair turn feeding back the raw output and error) from transport failures (backoff with jitter). Progress streams over SSE with a polling fallback serving the identical payload, so a mid-run refresh reconstructs the full timeline. An offline eval harness runs seven saved fixtures (including a government site as a hallucination canary) and fails on regression. It also has an SSRF guard that re-validates every redirect, Upstash-backed rate limiting, and a five-provider email registry that raises at startup on misconfiguration so mail is never dropped silently.',
+    description: 'A full-stack BI app (FastAPI + React 19). Most of the work went into measuring whether the LLM output is any good. Nine canonical pipeline stages each record duration, model, prompt version, attempts and token usage to a job_stages table, and carry two independent quality scores: a deterministic completeness score against a per-stage contract, and an optional LLM critic confidence score that triggers a targeted re-run below threshold. The agent runtime replaces six duplicated agent classes with one spec plus a runner whose retry ladder distinguishes parse failures (repair turn feeding back the raw output and error) from transport failures (backoff with jitter). Progress streams over SSE with a polling fallback serving the identical payload, so a mid-run refresh reconstructs the full timeline. An offline eval harness runs 16 saved cases (including a government site as a hallucination canary) and fails on regression. It also has an SSRF guard that re-validates every redirect, Upstash-backed rate limiting, and a five-provider email registry that raises at startup on misconfiguration so mail is never dropped silently.',
     category: 'Full Stack',
     technologies: ['Python 3.13', 'FastAPI', 'React 19', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'LangChain', 'NVIDIA NIM', 'PostgreSQL', 'SQLite', 'SSE', 'Docker', 'nginx', 'pytest', 'ruff', 'mypy'],
     thumbnail: null,
@@ -607,7 +607,7 @@ export const projects = [
     githubUrl: 'https://github.com/firepenguindisopanda/bi-automatic-reporting',
     liveUrl: null,
     markdown: '/markdowns/bi-automatic-reporting.md',
-    evidence: 'Every stage carries two independent quality scores (a deterministic completeness contract and an LLM critic), and a seven-fixture eval harness, one of them a government site included as a hallucination canary, fails the build on regression.',
+    evidence: 'Every stage carries two independent quality scores (a deterministic completeness contract and an LLM critic), and a 16-case eval harness, with a government site included as a hallucination canary, fails the build on regression.',
     techIcons: [
       { Icon: Python, label: 'Python' },
       { Icon: ReactIcon, label: 'React' },
@@ -619,11 +619,11 @@ export const projects = [
       'Job state model with a "partial" status (report produced, delivery failed) and an "interrupted" status set by startup recovery, so a killed container never leaves a job stuck on running',
       'SSE progress with 15s heartbeat plus a polling fallback serving the identical payload; status returns the full stage array so a refresh restores exact timings and scores',
       'ETA from rolling median duration per (stage, model) over the last 20 runs, suppressed until 3 samples exist',
-      'Offline eval harness over 7 saved HTML fixtures chosen for distinct failure modes (including a non-business site as a hallucination canary), scored completeness minus 15x failed assertions, with a --check regression gate',
+      'Offline eval harness over 16 saved HTML pages chosen for distinct failure modes (including a non-business site as a hallucination canary), scored completeness minus 15x failed assertions, with a --check regression gate',
       'SSRF guard refusing loopback, private, link-local, reserved and CGNAT ranges and re-validating after every redirect; Upstash-backed rate limiting at 10 submits/60s per caller',
       'Five-provider email registry (SMTP with auth+TLS, SendGrid, Resend, console, file) that raises at startup on misconfiguration instead of silently falling back to unauthenticated localhost:25',
       'Editorial design direction enforced in CI by a script that rejects gradients, oversized radii and raw hex in place of tokens',
-      '125 tests across 14 files, deployed via Docker Compose on a Raspberry Pi behind nginx',
+      '785 backend tests across 28 files, deployed via Docker Compose on a Raspberry Pi behind nginx',
     ],
   },
   {

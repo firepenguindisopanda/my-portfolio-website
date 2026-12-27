@@ -10,7 +10,7 @@ You paste a company's URL and get back a researched business analysis (profile, 
 |---|---|
 | Backend | ~6,200 lines of Python (FastAPI, 3.13+) |
 | Frontend | ~1,800 lines of TypeScript (React 19, Vite) |
-| Tests | 125 tests across 14 files |
+| Tests | 785 backend tests across 28 files |
 | Pipelines | 2 (BI report, market research) |
 | Deployment | Docker Compose on a Raspberry Pi behind nginx |
 
@@ -131,7 +131,7 @@ uv run python -m evals.run --check             # fail on regression
 uv run python -m evals.run --update-baseline
 ```
 
-There are seven fixtures, each chosen for a different failure mode:
+There are 16 cases. The first seven were each chosen for a different failure mode:
 
 | Case | Why it's in the set |
 |---|---|
@@ -143,7 +143,9 @@ There are seven fixtures, each chosen for a different failure mode:
 | flyio | Jargon-heavy developer infrastructure |
 | govuk | **Not a business at all**: the hallucination canary |
 
-Each case scores `completeness - 15 x failed assertions`, so a factual miss (wrong company, invented competitor, forbidden string) costs more than a slightly thin list. A manual CI workflow runs the same suite and publishes the table to the run summary.
+The other nine are closer to the sites the app is meant for: small and mid-sized businesses and a nonprofit, several of them in Trinidad and Tobago.
+
+Each case scores `completeness - 15 x failed assertions`, so a factual miss (wrong company, invented competitor, forbidden string) costs more than a slightly thin list. A drop counts as a regression only when it is larger than the normal variation between repeated runs. CI runs a quick check on pull requests that touch the analysis code, runs the full suite every night, and publishes the table to the run summary.
 
 ---
 
