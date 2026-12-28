@@ -18,7 +18,7 @@ import { BackIcon } from '../components/site/icons';
  */
 const PHILOSOPHY = [
   '99% bamboo, 1% coding',
-  'Master procrastinator, amateur achiever',
+  'Learning is a part of living: a lifelong learner',
   'Struggling gracefully since day one',
   'Debugging life, one error at a time',
 ];
