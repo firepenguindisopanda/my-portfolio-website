@@ -15,7 +15,7 @@ import React, { forwardRef, useId, useImperativeHandle, useLayoutEffect, useRef 
  * the right. viewBox 0 0 128 120, sitting on y = 116.
  */
 
-export const INK = '#0F1720';
+export const INK = '#1B1730';
 const PAPER = '#FFFFFF';
 
 /** Pivots: hip (the body leans about it), neck, right and left shoulder. */
@@ -103,7 +103,7 @@ const Arm = forwardRef(({ side, stamp }, ref) => (
     {stamp && (
       <g className="pd-stamp" transform="translate(0 25)">
         <rect x="-3" y="-2" width="6" height="12" rx="3" fill="#8A5A2B" stroke={INK} strokeWidth="1.4" />
-        <rect x="-9" y="9" width="18" height="6" rx="1.5" fill="#D7263D" stroke={INK} strokeWidth="1.4" />
+        <rect x="-9" y="9" width="18" height="6" rx="1.5" fill="#C8102E" stroke={INK} strokeWidth="1.4" />
       </g>
     )}
   </g>

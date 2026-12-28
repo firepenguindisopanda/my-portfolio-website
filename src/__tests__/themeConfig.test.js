@@ -45,7 +45,7 @@ describe('Casefile tokens', () => {
   });
 
   it('names the same three faces as casefile.css', () => {
-    ['serif', 'sans', 'mono'].forEach((face) => {
+    ['display', 'sans', 'mono'].forEach((face) => {
       const family = FONTS[face].split(',')[0].replace(/'/g, '');
       expect(css).toMatch(new RegExp(`--${face}:\\s*'${family}'`));
     });
@@ -99,10 +99,10 @@ describe('shape and depth', () => {
     expect(casefileTheme.shadows).toHaveLength(25);
   });
 
-  it('sets labels in the mono face and display type in the serif', () => {
+  it('sets labels in the mono face and headings in the display face', () => {
     const { typography } = casefileTheme;
     expect(typography.overline.fontFamily).toBe(FONTS.mono);
-    expect(typography.h1.fontFamily).toBe(FONTS.serif);
+    expect(typography.h1.fontFamily).toBe(FONTS.display);
     expect(typography.fontFamily).toBe(FONTS.sans);
     expect(casefileTheme.custom.codeFont).toBe(FONTS.mono);
   });

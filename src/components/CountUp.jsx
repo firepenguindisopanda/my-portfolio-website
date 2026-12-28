@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
-import { gsap, gsapEnabled, ScrollTrigger } from '../utilities/gsapSetup';
+import { gsap, gsapEnabled } from '../utilities/gsapSetup';
+import { ScrollTrigger } from '../utilities/gsapScroll';
 
 /**
  * A figure that counts up to itself, with motion on: "0.871", "12x",

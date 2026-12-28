@@ -1,8 +1,17 @@
-import React, { useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import React, { useLayoutEffect, useRef } from 'react';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
 import { gsap, gsapEnabled, useGSAP } from '../../utilities/gsapSetup';
 import { isFileTransition } from '../../motion/fileOpen';
+
+/** The section a hash names. A hash that is not valid text (`#100%`) names none. */
+const sectionFor = (hash) => {
+  try {
+    return hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+  } catch {
+    return null;
+  }
+};
 
 /**
  * Route transitions: a short rise-and-fade in. No scale - zooming the whole
@@ -20,7 +29,17 @@ import { isFileTransition } from '../../motion/fileOpen';
 const PageTransition = ({ children }) => {
   const ref = useRef(null);
   const location = useLocation();
+  const navigation = useNavigationType();
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  // A new page starts at its top, or at the section its link names. Back and
+  // Forward are left alone: the browser and useScrollRestore handle those.
+  useLayoutEffect(() => {
+    const section = sectionFor(location.hash);
+    if (section) section.scrollIntoView({ behavior: 'instant', block: 'start' });
+    // A hash on the home page names a stop, and the ride goes there itself.
+    else if (navigation === 'PUSH' && !(location.pathname === '/' && location.hash)) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash, navigation]);
 
   useGSAP(
     () => {

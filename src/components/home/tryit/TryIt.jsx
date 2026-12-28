@@ -21,14 +21,14 @@ import '../../../styles/tryit.css';
 
 const byId = (id) => projects.find((p) => p.id === id);
 
-const TryIt = () => (
+const TryIt = ({ Heading = 'h2' }) => (
   <section className="section tryit" id="try-it" aria-labelledby="try-it-title">
     <div className="wrap">
       <div className="sec-head">
         <p className="sec-tab">Hands-on</p>
-        <h2 className="sec-title" id="try-it-title">
+        <Heading className="sec-title" id="try-it-title">
           Try it
-        </h2>
+        </Heading>
         <p className="lede">
           Three pieces of the work, small enough to run right here. They use example data in your browser; each case study
           has the real thing.

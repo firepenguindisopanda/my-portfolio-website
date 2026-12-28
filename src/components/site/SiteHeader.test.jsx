@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
-import { navSections } from '../../data/profile';
+import { mainPages } from '../../data/profile';
 
 vi.mock('../../assets/NicholasSmith_Resume.pdf', () => ({ default: 'mocked-resume.pdf' }));
 
@@ -17,16 +17,16 @@ const renderAt = (path) =>
   );
 
 describe('site header', () => {
-  it('links every nav section, as anchors on home and as /#id elsewhere', () => {
+  it('links the main pages from everywhere, and marks the one being read', () => {
     const { unmount } = renderAt('/');
-    navSections.forEach(({ label, id }) => {
-      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', `#${id}`);
+    mainPages.forEach(({ label, path }) => {
+      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', path);
+      expect(screen.getByRole('link', { name: label })).not.toHaveAttribute('aria-current');
     });
     unmount();
-    renderAt('/background');
-    navSections.forEach(({ label, id }) => {
-      expect(screen.getByRole('link', { name: label })).toHaveAttribute('href', `/#${id}`);
-    });
+    renderAt('/experience');
+    expect(screen.getByRole('link', { name: 'Experience' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Work' })).not.toHaveAttribute('aria-current');
   });
 
   it('closes the Deep dives menu when a page is chosen from it', () => {

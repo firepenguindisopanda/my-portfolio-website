@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import App from './App';
-import { profile, sections } from './data/profile';
+import { profile } from './data/profile';
+import { stops } from './data/stops';
 
 /**
  * This test renders the whole App, so Suspense has to resolve nine lazily
@@ -15,15 +16,15 @@ vi.setConfig({ testTimeout: 40000 });
 
 const SUSPENSE_BUDGET = 25000;
 
-const loading = () => screen.queryByText(/opening the file/i);
+const loading = () => screen.queryByText(/loading the page/i);
 
 test('renders loading state initially', async () => {
   render(<App />);
   // A status message rather than a spinner: it is read out, and it says what is happening.
-  expect(screen.getByRole('status')).toHaveTextContent(/opening the file/i);
+  expect(screen.getByRole('status')).toHaveTextContent(/loading the page/i);
 });
 
-test('lands on the full home page rather than a standalone card', async () => {
+test('lands on the ride, with a way into the work and every stop on the page', async () => {
   render(<App />);
 
   await waitFor(
@@ -38,12 +39,7 @@ test('lands on the full home page rather than a standalone card', async () => {
   const heading = await screen.findByRole('heading', { level: 1, name: profile.name }, { timeout: SUSPENSE_BUDGET });
   expect(heading).toBeInTheDocument();
 
-  expect(await screen.findByRole('link', { name: /see my work/i })).toHaveAttribute('href', '#story');
+  expect((await screen.findAllByRole('link', { name: 'All projects' }))[0]).toHaveAttribute('href', '/work');
 
-  // Sections the header links to must exist on this same page.
-  await waitFor(() => {
-    sections.forEach(({ id }) => {
-      expect(document.getElementById(id)).not.toBeNull();
-    });
-  });
+  stops.forEach(({ id }) => expect(document.getElementById(id)).not.toBeNull());
 });

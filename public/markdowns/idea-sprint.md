@@ -5,7 +5,7 @@
 > document is checked against the plan. The status a design ends with is
 > computed in code from the findings that are left; no model call sets it.
 
-**[Source on GitHub](https://github.com/firepenguindisopanda/idea-sprinter)**
+**[Open the app](https://idea-sprinter-web.vercel.app/)** · **[Source on GitHub](https://github.com/firepenguindisopanda/idea-sprinter)**
 
 ## The problem
 

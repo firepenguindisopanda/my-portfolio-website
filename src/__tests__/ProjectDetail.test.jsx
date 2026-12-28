@@ -73,12 +73,12 @@ describe('ProjectDetail Page', () => {
 
   it('renders project not found for invalid projectId', () => {
     renderWithRouter('invalid-project-id');
-    expect(screen.getByRole('heading', { level: 1, name: 'No case file by that name' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'No project by that name' })).toBeInTheDocument();
   });
 
   it('sends a reader who followed a dead link to the project index', () => {
     renderWithRouter('invalid-project');
-    expect(screen.getByRole('link', { name: /see every project/i })).toHaveAttribute('href', '/#index');
+    expect(screen.getByRole('link', { name: /see every project/i })).toHaveAttribute('href', '/work');
   });
 
   it('renders project content for valid project', async () => {

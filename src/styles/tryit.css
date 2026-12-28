@@ -32,7 +32,7 @@
 .cf .ex-head { padding-right: 132px; }
 .cf .ex-kicker { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0; font: 500 12px/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--graphite); }
 .cf .ex-kicker .file { color: var(--ink); text-transform: none; letter-spacing: .02em; }
-.cf .ex-title { margin: 6px 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 3vw, 42px); line-height: 1; }
+.cf .ex-title { margin: 6px 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(32px, 3vw, 42px); line-height: 1; }
 .cf .ex-note { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.55; color: var(--graphite); }
 .cf .tryit kbd {
   display: inline-block; min-width: 1.3em; padding: 1px 5px; box-sizing: border-box; text-align: center;
@@ -59,7 +59,7 @@
   transform: rotate(-7deg); pointer-events: none;
 }
 .cf .ex-stamp.ok { color: var(--ink); background: var(--hl); }
-.cf .ex-stamp.flag { color: var(--stamp-ink); background: rgba(215, 38, 61, .07); }
+.cf .ex-stamp.flag { color: var(--stamp-ink); background: rgba(200, 16, 46, .07); }
 html.motion-on .cf .ex-stamp { animation: ex-stamp .32s cubic-bezier(.3, 1.35, .5, 1) both; }
 @keyframes ex-stamp {
   from { opacity: 0; transform: rotate(-7deg) scale(2.1); }
@@ -72,11 +72,11 @@ html.motion-on .cf .ex-stamp { animation: ex-stamp .32s cubic-bezier(.3, 1.35, .
   background: var(--paper); border: 1px solid var(--rule);
 }
 .cf .chimp-cell, .cf .chimp-sq { aspect-ratio: 1; min-width: 0; box-sizing: border-box; }
-.cf .chimp-cell { border: 1px dashed rgba(15, 23, 32, .1); }
+.cf .chimp-cell { border: 1px dashed rgba(27, 23, 48, .1); }
 .cf .chimp-sq {
   display: grid; place-items: center; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
   border: 1.5px solid var(--ink); background: var(--paper-hi); color: var(--ink);
-  font: 400 clamp(26px, 3vw, 38px)/1 var(--serif);
+  font: 400 clamp(26px, 3vw, 38px)/1 var(--display);
 }
 .cf .chimp-sq:hover { background: var(--white); }
 .cf .is-hide .chimp-sq:not(.hit) { background: var(--ink); color: transparent; }
@@ -108,11 +108,11 @@ html.motion-on .cf .is-won .chimp-sq { animation: chimp-pop .45s cubic-bezier(.3
   cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent;
 }
 .cf .tt-block:hover { background: var(--white); }
-.cf .tt-block.dragging { z-index: 5; cursor: grabbing; box-shadow: 0 16px 26px -12px rgba(15, 23, 32, .5); }
+.cf .tt-block.dragging { z-index: 5; cursor: grabbing; box-shadow: 0 16px 26px -12px rgba(27, 23, 48, .5); }
 /* A clash is hatched in stamp red, so it reads without colour too. */
 .cf .tt-block.clash {
   border-color: var(--stamp-ink); color: var(--stamp-ink); background-color: #FBE9EC;
-  background-image: repeating-linear-gradient(135deg, transparent 0 7px, rgba(215, 38, 61, .16) 7px 9px);
+  background-image: repeating-linear-gradient(135deg, transparent 0 7px, rgba(200, 16, 46, .16) 7px 9px);
 }
 .cf .tt-b-label { font: 600 13.5px/1.15 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cf .tt-b-time { font: 500 11px/1.15 var(--mono); color: var(--graphite); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

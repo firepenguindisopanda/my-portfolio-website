@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { usePostHog } from '@posthog/react';
 
 /**
@@ -24,10 +25,13 @@ import { usePostHog } from '@posthog/react';
  * refusal is the one thing you are allowed to persist without asking first.
  *
  * Drawn as a slip of paper pinned to the corner of the page; it slides up when
- * motion is on (casefile's pages.css), and simply appears when it is off.
+ * motion is on (casefile's pages.css), and simply appears when it is off. It
+ * waits while the home page is on screen, where it would cover the ride, and asks on
+ * the next page: until it is answered the visit is counted anonymously, as above.
  */
 const ConsentBanner = () => {
   const posthog = usePostHog();
+  const { pathname } = useLocation();
 
   // posthog.init runs before render, so the consent status is already settled
   // here. No key means init was skipped and there is nothing to consent to.
@@ -47,7 +51,7 @@ const ConsentBanner = () => {
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!visible || pathname === '/') return null;
 
   return (
     <section className="consent" aria-label="Cookie consent">

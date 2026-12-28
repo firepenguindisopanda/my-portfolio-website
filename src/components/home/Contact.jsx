@@ -37,20 +37,20 @@ const EMAILJS = {
  */
 const Envelope = () => (
   <svg className="env" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
-    <rect x="20" y="74" width="200" height="90" fill="#C9D1DB" stroke="#0B1220" strokeWidth="2" />
-    <path className="env-flap-open" d="M 20 74 L 120 18 L 220 74 Z" fill="#C9D1DB" stroke="#0B1220" strokeWidth="2" strokeLinejoin="round" opacity="0" />
+    <rect x="20" y="74" width="200" height="90" fill="#C9D1DB" stroke="#13163C" strokeWidth="2" />
+    <path className="env-flap-open" d="M 20 74 L 120 18 L 220 74 Z" fill="#C9D1DB" stroke="#13163C" strokeWidth="2" strokeLinejoin="round" opacity="0" />
     <g className="env-letter">
-      <rect x="44" y="80" width="152" height="78" fill="#F7F9FB" stroke="#A3AEBF" />
+      <rect x="44" y="80" width="152" height="78" fill="#FFFFFF" stroke="#B2B4D6" />
       {[94, 106, 118, 130].map((y) => (
-        <line key={y} x1="60" x2={y === 130 ? 140 : 180} y1={y} y2={y} stroke="#A3AEBF" strokeWidth="2" strokeLinecap="round" />
+        <line key={y} x1="60" x2={y === 130 ? 140 : 180} y1={y} y2={y} stroke="#B2B4D6" strokeWidth="2" strokeLinecap="round" />
       ))}
     </g>
-    <path d="M 20 74 L 120 132 L 220 74 L 220 164 L 20 164 Z" fill="#E6EAF0" stroke="#0B1220" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M 20 164 L 104 118 M 220 164 L 136 118" stroke="#A3AEBF" strokeWidth="1.5" />
-    <text x="36" y="154" fontFamily="IBM Plex Mono, monospace" fontSize="9" letterSpacing="1" fill="#26344A">
+    <path d="M 20 74 L 120 132 L 220 74 L 220 164 L 20 164 Z" fill="#ECEBF7" stroke="#13163C" strokeWidth="2" strokeLinejoin="round" />
+    <path d="M 20 164 L 104 118 M 220 164 L 136 118" stroke="#B2B4D6" strokeWidth="1.5" />
+    <text x="36" y="154" fontFamily="IBM Plex Mono, monospace" fontSize="9" letterSpacing="1" fill="#3A3456">
       TO: {profile.name.toUpperCase()}
     </text>
-    <path className="env-flap" d="M 20 74 L 120 132 L 220 74 Z" fill="#DCE1E7" stroke="#0B1220" strokeWidth="2" strokeLinejoin="round" />
+    <path className="env-flap" d="M 20 74 L 120 132 L 220 74 Z" fill="#E4E0EC" stroke="#13163C" strokeWidth="2" strokeLinejoin="round" />
   </svg>
 );
 
@@ -184,7 +184,7 @@ const ContactForm = () => {
   );
 };
 
-const Contact = () => {
+const Contact = ({ Heading = 'h2' }) => {
   const posthog = usePostHog();
   const emailRef = useRef(null);
   const [copyStatus, setCopyStatus] = useState('');
@@ -232,7 +232,7 @@ const Contact = () => {
     <section className="contact on-night" id="contact" aria-labelledby="contact-title">
       <div className="wrap">
         <p className="sec-tab">Roles and contract work</p>
-        <h2 className="sec-title" id="contact-title">Contact</h2>
+        <Heading className="sec-title" id="contact-title">Contact</Heading>
         <p className="lede">{profile.availability} The fastest route is email.</p>
         <div className="contact-cols">
           <div>

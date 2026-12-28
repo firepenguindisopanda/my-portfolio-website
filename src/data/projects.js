@@ -60,8 +60,7 @@ export const projects = [
     featured: true,
     topPick: true,
     githubUrl: 'https://github.com/firepenguindisopanda/idea-sprinter',
-    // The deployed demo still runs the old multi-agent version: restore once the redesign is pushed and deployed.
-    liveUrl: null,
+    liveUrl: 'https://idea-sprinter-web.vercel.app/',
     markdown: '/markdowns/idea-sprint.md',
     evidence: 'Every number in the written spec has to trace to the checked plan, every stated sum is recomputed, and the final status (checked, plan unresolved or document unresolved) is computed in code.',
     techIcons: [ { Icon: DataScience, label: 'AI' }, { Icon: Python, label: 'Python' } ],
@@ -91,7 +90,9 @@ export const projects = [
     thumbnail: null,
     featured: true,
     githubUrl: 'https://github.com/firepenguindisopanda/folio',
-    liveUrl: 'https://folio-production-7bee.up.railway.app/',
+    // Was https://folio-production-7bee.up.railway.app/, which Railway answers with a 404 (27 Dec 2026).
+    // Restore it here and in public/markdowns/folio.md once Folio is deployed again.
+    liveUrl: null,
     markdown: '/markdowns/folio.md',
     evidence: 'Deleting an account removes every PDF, the user\'s own Neon project and every row they own, each step safe to retry, and I tested it against a throwaway tenant until Neon reported the project gone.',
     techIcons: [
@@ -332,10 +333,10 @@ export const projects = [
   },
   {
     id: 'portfolio-website',
-    highlight: 'This site, laid out as a case file, with four case stories that pin and play as you scroll, three demos you can use on the page, and a Motion switch that follows the reduced-motion setting until the visitor changes it.',
+    highlight: 'This site: a maxi ride from Port of Spain to Arima with a project at each stop, a page behind every stop, three demos to try, and a Motion switch that follows the reduced-motion setting until the visitor changes it.',
     primaryTech: ['React', 'GSAP', 'Vite', 'Firebase'],
     title: 'Portfolio Website',
-    shortDescription: 'My portfolio, laid out as a case file, with scroll-driven case stories, working demos, a filterable project index and a case study for every project.',
+    shortDescription: 'My portfolio, with a scroll-driven ride for a home page, working demos, a filterable project index and a case study for every project.',
     category: 'Frontend',
     technologies: ['React', 'React Router', 'GSAP', 'Vite', 'Material UI', 'Recharts', 'Vitest', 'PostHog', 'Firebase'],
     thumbnail: null,

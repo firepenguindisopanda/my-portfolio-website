@@ -1,19 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { usePostHog } from '@posthog/react';
-import { profile, navSections, sections, portfolioPages } from '../../data/profile';
-import useSectionSpy from '../../hooks/useSectionSpy';
+import { profile, mainPages, portfolioPages } from '../../data/profile';
 import { useMotion } from '../../motion/Motion';
 
 /**
- * The one header, on every page.
- *
- * Section links are plain anchors on the home page and router links to
- * `/#section` everywhere else, where Home scrolls to the hash once it has
- * rendered. The deep-dive pages sit under one "Deep dives" disclosure rather
- * than six more top-level links. On the home page the header turns night-
- * coloured while the four case stories are on screen (the Story section sets
- * `rail-on` on <html>).
+ * The one header, on every page: the main pages, the deep dives under one
+ * disclosure rather than seven more top-level links, the resume and the Motion
+ * switch. It turns night-coloured while the case file's four stories are on
+ * screen (the Story section sets `rail-on` on <html>).
  *
  * Analytics event names are the ones the site has always sent -
  * `section_navigated`, `resume_downloaded` - plus `motion_toggled`.
@@ -89,7 +84,6 @@ const SiteHeader = () => {
   const [menuOpenOn, setMenuOpenOn] = useState(null);
   const menuOpen = menuOpenOn === location.pathname;
   const menuBtn = useRef(null);
-  const active = useSectionSpy(onHome ? sections.map((s) => s.id) : []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -99,30 +93,32 @@ const SiteHeader = () => {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpenOn(null);
-  const track = (id) => () => {
-    posthog?.capture('section_navigated', { section: id, from: onHome ? 'home' : location.pathname });
+  const track = (path) => () => {
+    posthog?.capture('section_navigated', { section: path.slice(1), from: onHome ? 'home' : location.pathname });
     closeMenu();
   };
 
   return (
     <header className={`site-header${menuOpen ? ' open' : ''}`}>
       <div className="hdr">
-        <Link className="brand" to="/" onClick={closeMenu}>
+        <Link
+          className="brand"
+          to="/"
+          onClick={() => {
+            closeMenu();
+            // Already home: the name takes the ride back to its first stop.
+            if (onHome) window.scrollTo({ top: 0 });
+          }}
+        >
           {profile.name}
         </Link>
         <nav className="nav" id="site-nav" aria-label="Primary">
           <ul>
-            {navSections.map((s) => (
-              <li key={s.id}>
-                {onHome ? (
-                  <a href={`#${s.id}`} aria-current={active === s.id ? 'true' : undefined} onClick={track(s.id)}>
-                    {s.label}
-                  </a>
-                ) : (
-                  <Link to={{ pathname: '/', hash: `#${s.id}` }} onClick={track(s.id)}>
-                    {s.label}
-                  </Link>
-                )}
+            {mainPages.map((p) => (
+              <li key={p.path}>
+                <Link to={p.path} aria-current={location.pathname === p.path ? 'page' : undefined} onClick={track(p.path)}>
+                  {p.label}
+                </Link>
               </li>
             ))}
             <DeepDives onNavigate={closeMenu} />

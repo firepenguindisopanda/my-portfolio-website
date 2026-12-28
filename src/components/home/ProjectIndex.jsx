@@ -3,7 +3,8 @@ import { usePostHog } from '@posthog/react';
 import { projects as allProjects } from '../../data/projects';
 import { DATASETS } from '../../data/workedExample';
 import usePrefersReducedMotion from '../../hooks/usePrefersReducedMotion';
-import { canHover, Flip, gsap, gsapEnabled, ScrollTrigger } from '../../utilities/gsapSetup';
+import { canHover, gsap, gsapEnabled } from '../../utilities/gsapSetup';
+import { Flip, ScrollTrigger } from '../../utilities/gsapScroll';
 import { CaseStudyLink, OutLinks, splitTitle } from './links';
 import { projectUses } from '../../data/skillEvidence';
 import { onSkillPicked } from './indexFilter';
@@ -64,12 +65,12 @@ const DataTile = ({ project }) => {
             const x = 8 + j * 52;
             return (
               <g key={d.id}>
-                <rect x={x} y={(66 - hN).toFixed(1)} width="18" height={hN.toFixed(1)} fill="none" stroke="#FF6B7D" strokeWidth="1.2" strokeDasharray="3 2" />
-                <rect x={x + 22} y={(66 - hT).toFixed(1)} width="18" height={Math.max(hT, 1).toFixed(1)} fill="#FFD23F" />
+                <rect x={x} y={(66 - hN).toFixed(1)} width="18" height={hN.toFixed(1)} fill="none" stroke="#FF8090" strokeWidth="1.2" strokeDasharray="3 2" />
+                <rect x={x + 22} y={(66 - hT).toFixed(1)} width="18" height={Math.max(hT, 1).toFixed(1)} fill="#FFCF33" />
               </g>
             );
           })}
-          <line x1="0" y1="66.5" x2="160" y2="66.5" stroke="#A3AEBF" />
+          <line x1="0" y1="66.5" x2="160" y2="66.5" stroke="#B2B4D6" />
         </svg>
       </div>
     );
@@ -210,7 +211,7 @@ const Preview = React.forwardRef(({ project }, ref) => {
 });
 Preview.displayName = 'Preview';
 
-const ProjectIndex = () => {
+const ProjectIndex = ({ Heading = 'h2' }) => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const [cat, setCat] = useState('all');
   /** A skill sent from Skills, or null. Takes over from the category while set. */
@@ -293,7 +294,7 @@ const ProjectIndex = () => {
       <div className="wrap">
         <div className="sec-head">
           <p className="sec-tab">{featured.length} featured projects</p>
-          <h2 className="sec-title" id="index-title">The full index</h2>
+          <Heading className="sec-title" id="index-title">The full index</Heading>
           <p className="lede">Every featured project, flagships first. Filter by category, or point at a project for a closer look.</p>
         </div>
         <div className="filters" role="group" aria-label="Filter projects by category">

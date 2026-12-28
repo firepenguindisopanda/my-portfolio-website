@@ -44,7 +44,7 @@ const waitFor = async (find) => {
   }
   return null;
 };
-/** The home page's stashed scroll (see links.jsx), read before it is consumed. */
+/** The list page's stashed scroll (see links.jsx), read before it is consumed. */
 const stashedScroll = () => {
   try {
     const v = Number(sessionStorage.getItem('projectsScrollY'));
@@ -138,9 +138,9 @@ export const closeFile = ({ projectId, go, follow = true }) => {
     from: { shot: head?.querySelector('.case-shot img'), title: head?.querySelector('.case-title') },
     go,
     to: async () => {
-      const found = await waitFor(() => !document.querySelector('.case-head') && document.querySelector(sel));
+      const found = await waitFor(() => !document.querySelector('.case-head') && document.querySelector(`${sel}, #main > *`));
       if (!found || !follow) return null;
-      // The home page puts the reader's scroll back on its next frame, which
+      // The list page puts the reader's scroll back on its next frame, which
       // will not come until this transition has its photograph: do it now.
       await tick();
       if (y !== null) window.scrollTo({ top: y, left: 0, behavior: 'instant' });

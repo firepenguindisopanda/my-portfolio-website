@@ -22,9 +22,9 @@ import { gsap, gsapEnabled } from '../../../utilities/gsapSetup';
  */
 
 export const C = {
-  night: '#0B1220', night2: '#131C2E', rule: '#27334A', moon: '#E6EAF0', moon2: '#A3AEBF', white: '#F7F9FB',
-  hl: '#FFD23F', red: '#D7263D', redLight: '#FF6B7D', paper: '#E9ECEF', paperHi: '#F3F5F7', ink: '#0F1720',
-  graphite: '#4A5563', paperRule: '#C3CAD2',
+  night: '#13163C', night2: '#1D2150', rule: '#363B72', moon: '#ECEBF7', moon2: '#B2B4D6', white: '#FFFFFF',
+  hl: '#FFCF33', red: '#C8102E', redLight: '#FF8090', paper: '#F2F0F7', paperHi: '#F3F5F7', ink: '#1B1730',
+  graphite: '#5A5470', paperRule: '#CBC5D6',
 };
 
 const esc = (s) =>
@@ -81,7 +81,7 @@ const vizTimetable = ({ pdfCount }) => {
   g += '<g class="c1-pdf" opacity="0">' +
     '<rect x="52" y="62" width="250" height="330" fill="#B9C2CD"/><rect x="46" y="56" width="250" height="330" fill="#D3D9E0"/>' +
     `<rect x="40" y="50" width="250" height="330" fill="${C.paperHi}"/>` +
-    '<rect x="56" y="68" width="130" height="8" fill="#9AA4B1"/><rect x="56" y="84" width="84" height="5" fill="#C3CAD2"/>' +
+    '<rect x="56" y="68" width="130" height="8" fill="#9AA4B1"/><rect x="56" y="84" width="84" height="5" fill="#CBC5D6"/>' +
     tx(274, 368, 'p. 1', { size: 10, fill: C.graphite, anchor: 'end' }) +
     tx(171, 418, `one of about ${pdfCount} PDFs`, { size: 11.5, anchor: 'middle', fill: C.moon }) + '</g>';
   g += `<g class="c1-table" opacity="0">${tx(324, 88, 'current_sessions', { size: 11.5, fill: C.hl, weight: 600 })}<line x1="318" x2="620" y1="96" y2="96" stroke="${C.moon2}"/></g>`;
@@ -106,7 +106,7 @@ const vizTimetable = ({ pdfCount }) => {
   });
   const fb = blockBox(SESS[FLAG_I]);
   g += `<g class="c1-flag"><rect x="${fb.x - 1}" y="${fb.y - 1}" width="${fb.w + 2}" height="${fb.h + 2}" fill="none" stroke="${C.red}" stroke-width="2.5"/>` +
-    `${tx(fb.x + fb.w - 6, fb.y + 30, '1 PDF', { size: 9.5, fill: '#B01E33', anchor: 'end', weight: 600 })}</g>`;
+    `${tx(fb.x + fb.w - 6, fb.y + 30, '1 PDF', { size: 9.5, fill: '#A50D26', anchor: 'end', weight: 600 })}</g>`;
   g += '<g transform="translate(516 432) rotate(-7)"><g class="c1-stamp">' +
     `<rect x="-94" y="-30" width="188" height="60" rx="3" fill="rgba(11,18,32,.9)" stroke="${C.hl}" stroke-width="2.5"/>` +
     `<rect x="-89" y="-25" width="178" height="50" rx="2" fill="none" stroke="${C.hl}" stroke-width="1" opacity=".55"/>` +

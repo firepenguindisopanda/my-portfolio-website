@@ -53,7 +53,7 @@ const Items = ({ list, open }) => {
   );
 };
 
-const Experience = () => {
+const Experience = ({ Heading = 'h2' }) => {
   const rootRef = useRef(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -95,7 +95,7 @@ const Experience = () => {
       <div className="wrap">
         <div className="sec-head">
           <p className="sec-tab">{groups.length} roles, newest first</p>
-          <h2 className="sec-title" id="exp-title">Experience</h2>
+          <Heading className="sec-title" id="exp-title">Experience</Heading>
         </div>
         <div className="tl-wrap">
           <span className="tl-line" aria-hidden="true" />

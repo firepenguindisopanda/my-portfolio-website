@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { COST_MODEL, DATASETS, NULL_MODEL, SOURCE } from '../data/workedExample';
+import { COST_MODEL, DATASETS, FRAUD_CONTROL, NULL_MODEL, SOURCE } from '../data/workedExample';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -55,6 +55,16 @@ describe('worked example data', () => {
       fraudCaughtPct: source.fraud_caught_pct,
       reductionPct: source.cost_reduction_pct,
     });
+  });
+
+  it('shows the same two outcomes on the ride, and both add up under the cost model', () => {
+    const { off, on } = FRAUD_CONTROL;
+    const cost = ({ missed, falseAlarms }) => missed * COST_MODEL.falseNegative + falseAlarms * COST_MODEL.falsePositive;
+    expect(cost(off)).toBe(off.loss);
+    expect(cost(on)).toBe(on.loss);
+    expect(off.missed).toBe(NULL_MODEL.fraudPresent);
+    const card = Object.values(metrics.best_per_dataset).find((d) => d.cost_of_doing_nothing === off.loss);
+    expect(card.total_cost).toBe(on.loss);
   });
 
   it('covers every dataset the artifact reports, so none is quietly dropped', () => {

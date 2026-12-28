@@ -6,7 +6,7 @@ Folio answers questions about a PDF you upload: a faculty handbook, a 2,000-chun
 
 It started from Neon's open source vector-database-per-tenant example (Remix, OpenAI, Cloudflare R2, one chat per document, nothing saved). I kept the tenancy idea and rebuilt most of the rest: the models, the storage, the retrieval, the data lifecycle and the whole interface.
 
-**Live:** [https://folio-production-7bee.up.railway.app/](https://folio-production-7bee.up.railway.app/)
+**Source:** [github.com/firepenguindisopanda/folio](https://github.com/firepenguindisopanda/folio)
 
 | | |
 |---|---|

@@ -2,7 +2,9 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import Home from '../pages/Home';
+import Work from '../pages/Work';
+import ContactPage from '../pages/ContactPage';
+import CaseFile from '../pages/CaseFile';
 import NotFound from '../pages/NotFound';
 import CountUp from '../components/CountUp';
 import { profile } from '../data/profile';
@@ -18,10 +20,10 @@ vi.mock('@posthog/react', () => ({
 vi.mock('@emailjs/browser', () => ({ default: { sendForm: vi.fn() } }));
 vi.mock('../assets/NicholasSmith_Resume.pdf', () => ({ default: 'mocked-resume.pdf' }));
 
-const renderHome = () =>
+const renderPage = (Page) =>
   render(
-    <MemoryRouter initialEntries={['/']}>
-      <Home />
+    <MemoryRouter>
+      <Page />
     </MemoryRouter>
   );
 const featured = projects.filter((p) => p.featured);
@@ -51,7 +53,7 @@ describe('skills point to evidence', () => {
   });
 
   it('footnotes a skill with its count, and leaves a skill without evidence as plain text', () => {
-    const { container } = renderHome();
+    const { container } = renderPage(Work);
     const grid = container.querySelector('#skills .skills-grid');
     const n = projectsUsing('PostgreSQL').length;
     expect(within(grid).getByRole('button', { name: `PostgreSQL: show the ${n} projects that use it` })).toBeInTheDocument();
@@ -60,7 +62,7 @@ describe('skills point to evidence', () => {
   });
 
   it('sends a picked skill to the index, marks its projects, and can go back to all', () => {
-    const { container } = renderHome();
+    const { container } = renderPage(Work);
     const n = projectsUsing('React').length;
     fireEvent.click(within(container.querySelector('#skills .skills-grid')).getByRole('button', { name: /^React: show the/ }));
 
@@ -80,7 +82,7 @@ describe('skills point to evidence', () => {
 
 describe('the back of the file card', () => {
   it('turns over to a case summary counted from the site\'s own records', () => {
-    const { container } = renderHome();
+    const { container } = renderPage(CaseFile);
     const front = container.querySelector('.fc-front');
     const back = container.querySelector('.fc-back');
     expect(back).toHaveAttribute('aria-hidden', 'true');
@@ -106,13 +108,11 @@ describe('contact, filed', () => {
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'We have a contract role.' } });
   };
 
-  // Queries stay inside the contact section: role queries over the whole
-  // home page are slow enough to time out when the suite runs in parallel.
   const contact = () => within(document.getElementById('contact'));
 
   it('files a sent message in an envelope, and lets another be written', { timeout: 15000 }, async () => {
     emailjs.sendForm.mockResolvedValue({ status: 200 });
-    renderHome();
+    renderPage(ContactPage);
     fill();
     fireEvent.click(contact().getByRole('button', { name: 'Send message' }));
 
@@ -128,7 +128,7 @@ describe('contact, filed', () => {
 
   it('keeps the form open when sending fails', async () => {
     emailjs.sendForm.mockRejectedValue({ text: 'The service is unavailable' });
-    renderHome();
+    renderPage(ContactPage);
     fill();
     fireEvent.click(contact().getByRole('button', { name: 'Send message' }));
     await waitFor(() => expect(emailjs.sendForm).toHaveBeenCalled());
@@ -140,7 +140,7 @@ describe('contact, filed', () => {
   it('stamps COPIED on the copy button after a copy', async () => {
     const writeText = vi.fn().mockResolvedValue();
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    renderHome();
+    renderPage(ContactPage);
     fireEvent.click(contact().getByRole('button', { name: 'Copy email' }));
     expect(await contact().findByText('Copied', {}, { timeout: 4000 })).toBeInTheDocument();
     expect(writeText).toHaveBeenCalledWith(profile.email);

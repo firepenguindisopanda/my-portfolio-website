@@ -60,11 +60,11 @@ export const workExperiences = [
     organization: 'A Caribbean software consultancy',
     period: 'August 2025 to present',
     type: 'Full Stack',
-    achievements: ['Angular and Ionic', 'Multi-tenant SaaS', 'Audits and specs'],
+    achievements: ['Angular and Ionic', 'Web and mobile', 'Audits and specs'],
     items: [
       {
         type: 'task',
-        text: 'Built and maintain the frontend of a payroll and HR platform used in several Caribbean countries, with one codebase serving seven tenant sites.',
+        text: 'Build and maintain the web and mobile frontend of a payroll and HR platform.',
       },
       {
         type: 'task',

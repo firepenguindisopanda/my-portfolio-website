@@ -71,14 +71,14 @@ describe('bundle and loading', () => {
     expect(app).toMatch(/<Suspense/);
   });
 
-  it('loads exactly the three Casefile faces', () => {
+  it('loads exactly the three faces of the design', () => {
     const app = read('App.jsx');
     const eager = app.match(/^import '@fontsource\/([a-z-]+)/gm) || [];
     const families = new Set(eager.map((line) => line.split('/')[1]));
-    // Instrument Serif for display, IBM Plex Sans to read, IBM Plex Mono for
+    // Passion One for display, Hanken Grotesk to read, IBM Plex Mono for
     // labels. A fourth family is a face nothing is designed around, and every
     // visitor pays for it.
-    expect([...families].sort()).toEqual(['ibm-plex-mono', 'ibm-plex-sans', 'instrument-serif']);
+    expect([...families].sort()).toEqual(['hanken-grotesk', 'ibm-plex-mono', 'passion-one']);
   });
 
   it('ships no font package the site does not load', () => {
@@ -108,6 +108,17 @@ describe('bundle and loading', () => {
     });
     const notFound = staticGraph('pages/NotFound.jsx').filter((file) => file.startsWith('components/panda/'));
     expect(notFound).toEqual(['components/panda/LazyScenes.jsx']);
+  });
+
+  it('keeps what only the inner pages use off the home page', () => {
+    // The full project data is 46 kB, and ScrollTrigger runs on every frame
+    // once registered.
+    ['index.jsx', 'pages/Home.jsx'].forEach((entry) => {
+      const heavy = staticGraph(entry).filter((file) => ['data/projects.js', 'utilities/gsapScroll.js'].includes(file));
+      expect({ entry, heavy }).toEqual({ entry, heavy: [] });
+    });
+    // Not vacuous: the work page needs both.
+    expect(staticGraph('pages/Work.jsx')).toEqual(expect.arrayContaining(['data/projects.js', 'utilities/gsapScroll.js']));
   });
 
   it('fetches SplitText only when a heading is about to animate', () => {

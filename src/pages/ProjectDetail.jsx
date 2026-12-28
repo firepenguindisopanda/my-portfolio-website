@@ -14,7 +14,8 @@ import useDocumentMeta from '../hooks/useDocumentMeta';
 import usePrefersReducedMotion from '../hooks/usePrefersReducedMotion';
 import useSectionSpy from '../hooks/useSectionSpy';
 import { projects } from '../data/projects';
-import { gsap, gsapEnabled, ScrollTrigger, useGSAP } from '../utilities/gsapSetup';
+import { gsap, gsapEnabled, useGSAP } from '../utilities/gsapSetup';
+import { ScrollTrigger } from '../utilities/gsapScroll';
 import { useMotion } from '../motion/Motion';
 import { closeFile, fileTransitionsSupported, isFileTransition } from '../motion/fileOpen';
 
@@ -231,10 +232,10 @@ const ProjectDetail = () => {
           <div className="wrap nf-grid">
             <div>
               <p className="sec-tab">Error 404</p>
-              <h1 className="pg-title">No case file by that name</h1>
-              <p className="lede">The link may be out of date. Every project is in the index on the home page.</p>
+              <h1 className="pg-title">No project by that name</h1>
+              <p className="lede">The link may be out of date. Every project is on the All projects page.</p>
               <div className="cta-row pg-cta">
-                <Link className="btn btn-primary" to="/#index">
+                <Link className="btn btn-primary" to="/work">
                   See every project
                 </Link>
               </div>
@@ -252,10 +253,10 @@ const ProjectDetail = () => {
   const image = project.screenshot || project.thumbnail;
   const isFraud = project.id === 'fraud-detection';
   // Back goes back when there is somewhere on this site to go back to; a
-  // reader who arrived straight from a link is sent home instead of away.
-  const back = () => (location.key && location.key !== 'default' ? navigate(-1) : navigate('/'));
+  // reader who arrived straight from a link goes to the project index instead of away.
+  const back = () => (location.key && location.key !== 'default' ? navigate(-1) : navigate('/work'));
   const goBack = () => (fileCloses ? closeFile({ projectId: project.id, go: back }) : back());
-  const toIndex = () => navigate('/', { state: { scrollTo: 'index' } });
+  const toIndex = () => navigate('/work');
   const backToIndex = () => (fileCloses ? closeFile({ projectId: project.id, go: toIndex, follow: false }) : toIndex());
 
   return (

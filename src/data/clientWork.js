@@ -12,16 +12,16 @@
 export const clientFiles = [
   {
     id: 'payroll',
-    sector: 'Payroll and HR software, used in several Caribbean countries',
-    title: 'One payroll platform, seven tenants',
+    sector: 'Business software',
+    title: 'A payroll and HR platform',
     period: '2025 to now',
     via: 'Through a software consultancy',
     points: [
-      'Built and maintain its web and mobile frontend (463 of its 465 commits), with unit and end-to-end tests and one codebase serving seven tenant sites.',
-      'Documented the database engine that computes statutory tax and social insurance deductions, so changes to it can be reviewed.',
-      'Wrote the product and requirements specs, a 54-finding production readiness audit, an authorisation gap analysis and a capacity assessment.',
+      'Build and maintain its web and mobile frontend, with automated tests.',
+      'Document how existing parts of the system work, so changes to them can be reviewed.',
+      'Write specs and technical reviews that help plan what gets built next.',
     ],
-    stack: ['Angular 19', 'Ionic 8', 'Playwright', 'GitHub Actions', 'Cloudflare Pages', 'Flask', 'MySQL'],
+    stack: ['Angular', 'Ionic', 'Playwright', 'GitHub Actions', 'Flask', 'MySQL'],
   },
   {
     id: 'programme-finder',

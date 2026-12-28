@@ -17,9 +17,11 @@
  * It also generates sitemap.xml, which previously listed six URLs and none of
  * the case studies.
  *
+ * The home page's copy also preloads the files that page needs.
+ *
  * Runs automatically after `npm run build` via the postbuild script.
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,6 +116,45 @@ const writePage = async (routePath, html) => {
   await writeFile(path.join(dir, 'index.html'), html, 'utf8');
 };
 
+/**
+ * Tags that fetch the home page's own files alongside the main bundle.
+ *
+ * Without them the browser learns that it needs the ride only once the main
+ * bundle has run, and that it needs the fonts only once the ride is drawn: on
+ * a slow phone each step costs a second or so.
+ */
+const HOME_FONTS = ['passion-one-latin-700-normal', 'passion-one-latin-400-normal', 'hanken-grotesk-latin-400-normal'];
+
+const homePreloads = async () => {
+  const manifest = JSON.parse(await readFile(path.join(BUILD_DIR, '.vite', 'manifest.json'), 'utf8'));
+  const loaded = new Set(['index.html']); // The template already loads the main bundle.
+  const files = new Set();
+  const styles = new Set();
+  const visit = (key) => {
+    if (loaded.has(key)) return;
+    loaded.add(key);
+    const chunk = manifest[key];
+    if (!chunk) throw new Error(`SEO: ${key} is not in the build manifest`);
+    files.add(chunk.file);
+    (chunk.css || []).forEach((file) => styles.add(file));
+    (chunk.imports || []).forEach(visit);
+  };
+  visit('src/pages/Home.jsx');
+
+  const built = await readdir(path.join(BUILD_DIR, 'assets'));
+  const fonts = HOME_FONTS.map((name) => {
+    const file = built.find((f) => f.startsWith(name) && f.endsWith('.woff2'));
+    if (!file) throw new Error(`SEO: font ${name} is not in the build`);
+    return `assets/${file}`;
+  });
+
+  return [
+    ...[...styles].map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+    ...[...files].map((file) => `<link rel="modulepreload" crossorigin href="/${file}">`),
+    ...fonts.map((file) => `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${file}">`),
+  ].join('\n  ');
+};
+
 const run = async () => {
   if (!existsSync(path.join(BUILD_DIR, 'index.html'))) {
     throw new Error('SEO: build/index.html not found - run `npm run build` first');
@@ -146,7 +187,7 @@ const run = async () => {
       type: 'website',
       noscript: { heading: route.title, body: route.description },
     });
-    await writePage(route.path, html);
+    await writePage(route.path, route.path === '/' ? html.replace('</head>', `  ${await homePreloads()}\n</head>`) : html);
     written.push({ url, changefreq: route.changefreq, priority: route.priority });
   }
 

@@ -1,8 +1,6 @@
 /**
- * The one figure on the home page, and the numbers behind it.
- *
- * Every other section on this page describes work. This one shows a piece of
- * it: the decision at the centre of the fraud-detection case study, drawn from
+ * The fraud figures the ride's switch and the case stories show, and where
+ * they come from: the decision at the centre of the fraud-detection case study, drawn from
  * the same artifact the project's README, HTML report and Gradio demo are
  * generated from.
  *
@@ -97,6 +95,16 @@ export const DATASETS = [
     reductionPct: 61.3,
   },
 ];
+
+/**
+ * The Credit Card row as the ride's switch shows it (components/ride): the
+ * same test payments with no model, and with the alert at the chosen threshold.
+ * workedExample.data.test.js checks these against the cost model and the artifact.
+ */
+export const FRAUD_CONTROL = {
+  off: { loss: 9800, missed: 98, falseAlarms: 0 },
+  on: { loss: 1083, missed: 10, falseAlarms: 83 },
+};
 
 /** The two marks in the figure, named once so the legend and bars cannot disagree. */
 export const SERIES = {

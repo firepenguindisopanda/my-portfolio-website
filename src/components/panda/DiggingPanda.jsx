@@ -16,9 +16,9 @@ import PandaRig, { INK, POSES } from './PandaRig';
  */
 
 const PAPER = '#FFFFFF';
-const SHEET = '#F6F7F9';
-const RULE = '#C3CAD2';
-const STAMP = '#B01E33';
+const SHEET = '#FFFFFF';
+const RULE = '#CBC5D6';
+const STAMP = '#A50D26';
 
 /** Arms in the drawer, one then the other, as if sorting through it. */
 const DIG_A = { ...POSES.sit, ra: -78, la: 14, head: 7, tilt: 4, duck: 3, look: -0.4 };
@@ -97,10 +97,10 @@ export const DiggingPanda = () => {
       {/* Behind the panda: the cabinet, and the open drawer's insides with its folders. */}
       <svg className="nf-layer" viewBox="0 0 320 250" focusable="false">
         <ellipse cx="160" cy="243" rx="132" ry="6" fill={INK} opacity=".12" />
-        <rect x="60" y="62" width="200" height="178" rx="3" fill="#DCE1E7" stroke={INK} strokeWidth="2.6" />
+        <rect x="60" y="62" width="200" height="178" rx="3" fill="#E4E0EC" stroke={INK} strokeWidth="2.6" />
         {[156, 198].map((y) => (
           <g key={y}>
-            <rect x="74" y={y} width="172" height="34" rx="2" fill="#E6EAF0" stroke={INK} strokeWidth="2" />
+            <rect x="74" y={y} width="172" height="34" rx="2" fill="#ECEBF7" stroke={INK} strokeWidth="2" />
             <rect x="142" y={y + 20} width="36" height="7" rx="3.5" fill={INK} />
             <rect x="144" y={y + 5} width="32" height="11" fill={PAPER} stroke={INK} strokeWidth="1.2" />
           </g>
@@ -110,7 +110,7 @@ export const DiggingPanda = () => {
           <path
             key={x}
             d={`M ${x} 112 L ${x} ${96 - (k % 2) * 6} L ${x + 8} ${96 - (k % 2) * 6} L ${x + 11} ${90 - (k % 2) * 6} L ${x + 24} ${90 - (k % 2) * 6} L ${x + 26} 112 Z`}
-            fill={k % 3 === 1 ? '#FFE07A' : SHEET}
+            fill={k % 3 === 1 ? '#FFE28A' : SHEET}
             stroke={INK}
             strokeWidth="1.4"
             strokeLinejoin="round"
@@ -120,7 +120,7 @@ export const DiggingPanda = () => {
       <PandaRig ref={rig} className="nf-panda" pose="puzzled" />
       {/* In front: the drawer front, its label and the stamp; the cards on the floor; the flying cards. */}
       <svg className="nf-layer" viewBox="0 0 320 250" focusable="false" overflow="visible">
-        <rect x="38" y="106" width="244" height="46" rx="2.5" fill="#E6EAF0" stroke={INK} strokeWidth="2.6" />
+        <rect x="38" y="106" width="244" height="46" rx="2.5" fill="#ECEBF7" stroke={INK} strokeWidth="2.6" />
         <rect x="138" y="132" width="44" height="8" rx="4" fill={INK} />
         <rect x="136" y="113" width="48" height="15" fill={PAPER} stroke={INK} strokeWidth="1.4" />
         <text x="160" y="124.5" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="1.5" fill={INK}>

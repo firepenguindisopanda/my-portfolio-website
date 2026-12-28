@@ -12,7 +12,7 @@ import useInkHeadings from '../../motion/useInkHeadings';
 /**
  * One layout for every deep-dive route (/fullstack, /ml, /desktop, /android):
  * a drawer of the case file, holding every project in that category as a row
- * of the home page's index, with its evidence line in the open.
+ * of the project index, with its evidence line in the open.
  *
  * It never shows detail: every row hands off to the case study, which is the
  * only place depth lives. Rows are not numbered - order carries no meaning
@@ -138,7 +138,7 @@ const CategoryPage = ({ eyebrow, title, description, categories, surface, emptyM
       <header className="pg-head">
         <div className="wrap">
           <div className="crumbs">
-            <Link className="back" to="/#index">
+            <Link className="back" to="/work">
               <BackIcon /> All work
             </Link>
             <span className="crumb-path" aria-hidden="true">
@@ -159,7 +159,7 @@ const CategoryPage = ({ eyebrow, title, description, categories, surface, emptyM
           <div className="dd-empty">
             <p className="dd-empty-title">Nothing filed here yet</p>
             <p>{emptyMessage}</p>
-            <Link className="btn btn-primary" to="/#index">
+            <Link className="btn btn-primary" to="/work">
               See the shipped work <NextIcon />
             </Link>
           </div>

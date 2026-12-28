@@ -3,14 +3,15 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import './styles/casefile.css';
 import './styles/pages.css';
 
-// Casefile's three faces, bundled rather than fetched from Google: Instrument
-// Serif for display, IBM Plex Sans to read, IBM Plex Mono for every label and
-// number. Only the weights the design uses.
-import '@fontsource/instrument-serif/400.css';
-import '@fontsource/instrument-serif/400-italic.css';
-import '@fontsource/ibm-plex-sans/400.css';
-import '@fontsource/ibm-plex-sans/500.css';
-import '@fontsource/ibm-plex-sans/600.css';
+// The three faces, bundled rather than fetched from Google: Passion One for
+// signs and titles, Hanken Grotesk to read, IBM Plex Mono for file names and
+// code. Only the weights the design uses.
+import '@fontsource/passion-one/400.css';
+import '@fontsource/passion-one/700.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
@@ -29,6 +30,11 @@ import ConsentBanner from './components/ConsentBanner/ConsentBanner';
 
 // Every route is code-split; the home page is the only one most visitors load.
 const Home = lazy(() => import('./pages/Home'));
+const Work = lazy(() => import('./pages/Work'));
+const ExperiencePage = lazy(() => import('./pages/ExperiencePage'));
+const TryItPage = lazy(() => import('./pages/TryItPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const CaseFile = lazy(() => import('./pages/CaseFile'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
 const FullstackPortfolio = lazy(() => import('./pages/FullstackPortfolio'));
 const DesktopPortfolio = lazy(() => import('./pages/DesktopPortfolio'));
@@ -40,8 +46,8 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 
 const LoadingFallback = () => (
   <div role="status" aria-live="polite" style={{ minHeight: '60vh', display: 'grid', placeItems: 'center' }}>
-    <span className="mono" style={{ fontSize: 13, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--graphite)' }}>
-      Opening the file…
+    <span style={{ color: 'var(--graphite)' }}>
+      Loading the page…
     </span>
   </div>
 );
@@ -55,7 +61,7 @@ const useDesignSuperProperties = () => {
   const posthog = usePostHog();
   const { motionOn } = useMotion();
   useEffect(() => {
-    posthog?.register({ portfolio_design: 'casefile', motion_on: motionOn });
+    posthog?.register({ portfolio_design: 'route', motion_on: motionOn });
   }, [posthog, motionOn]);
 };
 
@@ -69,6 +75,7 @@ const PageShell = ({ children }) => {
       <SiteHeader />
       <PageTransition>{children}</PageTransition>
       <SiteFooter />
+      <ConsentBanner />
     </>
   );
 };
@@ -77,13 +84,17 @@ const page = (el) => <PageShell>{el}</PageShell>;
 
 const App = () => (
   <MotionProvider>
-    <ConsentBanner />
     <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       {/* Pageviews are captured by PostHog itself via capture_pageview:
           'history_change' in index.jsx. */}
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
           <Route path="/" element={page(<Home />)} />
+          <Route path="/work" element={page(<Work />)} />
+          <Route path="/experience" element={page(<ExperiencePage />)} />
+          <Route path="/try-it" element={page(<TryItPage />)} />
+          <Route path="/contact" element={page(<ContactPage />)} />
+          <Route path="/case-file" element={page(<CaseFile />)} />
           {/* The About narrative lives on /background now. */}
           <Route path="/about" element={<Navigate to="/background" replace />} />
           <Route path="/projects/:projectId" element={page(<ProjectDetail />)} />

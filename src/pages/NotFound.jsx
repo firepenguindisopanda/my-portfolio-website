@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { sections } from '../data/profile';
+import { sectionHref, sections } from '../data/profile';
 import useDocumentMeta from '../hooks/useDocumentMeta';
 import { DiggingPanda } from '../components/panda/LazyScenes';
 
@@ -15,7 +15,7 @@ import { DiggingPanda } from '../components/panda/LazyScenes';
 const NotFound = () => {
   useDocumentMeta({
     title: 'Page not found',
-    description: "That page doesn't exist. All the projects are on the home page.",
+    description: "That page doesn't exist. Every project is on the All projects page.",
   });
 
   return (
@@ -26,13 +26,13 @@ const NotFound = () => {
             <p className="sec-tab">Error 404</p>
             <h1 className="pg-title">This page doesn&apos;t exist</h1>
             <p className="lede">
-              The link may be out of date, or the page may have moved. All the projects are on the home page.
+              The link may be out of date, or the page may have moved. Every project is on the All projects page.
             </p>
             <div className="cta-row pg-cta">
               <Link className="btn btn-primary" to="/">
                 Back to home
               </Link>
-              <Link className="btn btn-ghost" to="/#index">
+              <Link className="btn btn-ghost" to="/work">
                 See the projects
               </Link>
             </div>
@@ -42,12 +42,12 @@ const NotFound = () => {
           </div>
         </div>
       </header>
-      <nav className="wrap nf-jump" aria-label="Home page sections">
+      <nav className="wrap nf-jump" aria-label="Pages">
         <p className="sec-tab">Or jump straight to</p>
         <ul>
           {sections.map((section) => (
             <li key={section.id}>
-              <Link to={`/#${section.id}`}>{section.label}</Link>
+              <Link to={sectionHref(section.id)}>{section.label}</Link>
             </li>
           ))}
         </ul>

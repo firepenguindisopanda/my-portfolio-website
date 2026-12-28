@@ -1,11 +1,13 @@
 import React, { useEffect, useMemo, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { usePostHog } from '@posthog/react';
 import { profile } from '../../../data/profile';
 import { projects } from '../../../data/projects';
 import * as worked from '../../../data/workedExample';
 import usePrefersReducedMotion from '../../../hooks/usePrefersReducedMotion';
 import { captureReadingPlace, registerMotionAnchor, restoreReadingPlace } from '../../../motion/Motion';
-import { gsap, gsapEnabled, ScrollTrigger, useGSAP } from '../../../utilities/gsapSetup';
+import { gsap, gsapEnabled, useGSAP } from '../../../utilities/gsapSetup';
+import { ScrollTrigger } from '../../../utilities/gsapScroll';
 import { CaseStudyLink, OutLinks } from '../links';
 import { buildChapters, money } from './storyFigures';
 
@@ -396,7 +398,7 @@ const Story = () => {
         <h2 className="sec-title" id="story-title">Four cases</h2>
         <p className="lede">
           Each case starts with messy input and ends with output that has been checked. Scroll through them, or{' '}
-          <a href="#index">jump straight to the full index</a>.
+          <Link to="/work">go straight to all projects</Link>.
         </p>
         <p className="lede-2">{profile.proof}</p>
       </div>

@@ -135,30 +135,41 @@ export const profile = {
 };
 
 /**
- * In-page sections, in the order they appear on the home page.
- *
- * Every id here is anchored on the home page (Home.test.jsx asserts it), and
- * `useSectionSpy` watches the whole list so the header underlines where the
- * reader actually is. Only the ones without `nav: false` become header links:
- * "Try it" and "Recognition" are things you arrive at by scrolling rather than
- * things you go looking for.
+ * Where each part of the site lives. Every one of these was a section of the
+ * home page until the ride took it over; `path` is the page it moved to, and
+ * the section keeps its id there. Home sends old `/#id` links on through
+ * `sectionHref`, and the 404 page lists them all.
  */
 export const sections = [
-  { id: 'story', label: 'Work' },
-  { id: 'try-it', label: 'Try it', nav: false },
-  { id: 'index', label: 'Index' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'clients', label: 'Clients' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'recognition', label: 'Recognition', nav: false },
-  { id: 'contact', label: 'Contact' },
+  { id: 'story', label: 'Four cases', path: '/case-file' },
+  { id: 'try-it', label: 'Try it', path: '/try-it' },
+  { id: 'index', label: 'All projects', path: '/work' },
+  { id: 'experience', label: 'Experience', path: '/experience' },
+  { id: 'clients', label: 'Client work', path: '/experience' },
+  { id: 'skills', label: 'Skills', path: '/work' },
+  { id: 'recognition', label: 'Recognition', path: '/experience' },
+  { id: 'contact', label: 'Contact', path: '/contact' },
 ];
 
-/** The subset the app bar and drawer link to. */
-export const navSections = sections.filter((section) => section.nav !== false);
+/** `/experience#clients` for 'clients'; undefined for anything that is not a section. */
+export const sectionHref = (id) => {
+  const s = sections.find((x) => x.id === id);
+  if (!s) return undefined;
+  // The first section of a page is the page: no need to scroll to it.
+  return sections.find((x) => x.path === s.path) === s && s.id !== 'story' ? s.path : `${s.path}#${s.id}`;
+};
 
-/** Deep-dive pages, grouped under one menu rather than five top-level links. */
+/** The pages the header links to. */
+export const mainPages = [
+  { label: 'Work', path: '/work' },
+  { label: 'Experience', path: '/experience' },
+  { label: 'Try it', path: '/try-it' },
+  { label: 'Contact', path: '/contact' },
+];
+
+/** Deep-dive pages, grouped under one menu rather than seven top-level links. */
 export const portfolioPages = [
+  { label: 'Case File', path: '/case-file' },
   { label: 'Full-Stack Web', path: '/fullstack' },
   { label: 'Desktop Tools', path: '/desktop' },
   { label: 'Android', path: '/android' },

@@ -5,7 +5,7 @@ import { ExternalIcon } from '../site/icons';
 import useOpenFile from '../../motion/useOpenFile';
 
 /**
- * Links every section of the home page shares, so the analytics a link fires
+ * Links the ride and every page of projects share, so the analytics a link fires
  * cannot drift between sections.
  *
  * Event names are the ones the site has always sent (`project_viewed`,
@@ -19,13 +19,14 @@ export const NewTab = () => <span className="sr-only"> (opens in a new tab)</spa
 export const Arrow = () => <ExternalIcon className="icon-after" />;
 
 /**
- * Remembers where the reader was on the home page, so the back button from a
+ * Remembers where the reader was on this page, so the back button from a
  * case study lands them on the row they clicked rather than the top.
  * useScrollRestore reads it back.
  */
 const stashScroll = () => {
   try {
     sessionStorage.setItem('projectsScrollY', String(globalThis.scrollY || 0));
+    sessionStorage.setItem('projectsScrollPath', globalThis.location.pathname);
   } catch {
     // Private browsing blocks sessionStorage; restoring scroll is optional.
   }

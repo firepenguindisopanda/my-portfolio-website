@@ -33,9 +33,47 @@ export const staticRoutes = [
     path: '/',
     title: 'Nicholas Smith',
     description:
-      'Software engineer and data analyst in Port of Spain, working across full-stack web, data and machine learning. Projects, a worked analysis, experience and contact details.',
+      'Software engineer and data analyst in Port of Spain, working across full-stack web, data and machine learning. Ride the red band from Port of Spain to Arima: every stop is something he built.',
     changefreq: 'monthly',
     priority: '1.0',
+  },
+  {
+    path: '/work',
+    title: 'All Projects',
+    description:
+      'Every featured project by Nicholas Smith, filterable by category or by skill, each with its case study, live site and source where there is one.',
+    changefreq: 'monthly',
+    priority: '0.9',
+  },
+  {
+    path: '/experience',
+    title: 'Experience',
+    description:
+      'Roles, client work told by sector and problem, and competition placings: software engineering, data work and teaching in Trinidad and Tobago.',
+    changefreq: 'monthly',
+    priority: '0.9',
+  },
+  {
+    path: '/contact',
+    title: 'Contact',
+    description: 'How to reach Nicholas Smith about software engineering, data and ML roles, or contract work.',
+    changefreq: 'yearly',
+    priority: '0.8',
+  },
+  {
+    path: '/try-it',
+    title: 'Try It',
+    description: 'Three pieces of the work, small enough to use in your browser: a memory test, a timetable builder and a link triage queue.',
+    changefreq: 'yearly',
+    priority: '0.6',
+  },
+  {
+    path: '/case-file',
+    title: 'Case File',
+    description:
+      'Four projects told step by step, from messy input to output that has been checked: fraud detection, a multi-agent system, a timetable warehouse and more.',
+    changefreq: 'yearly',
+    priority: '0.6',
   },
   {
     path: '/fullstack',

@@ -24,27 +24,27 @@
  */
 
 export const COLORS = {
-  paper: '#E9ECEF',
-  paperHi: '#F6F7F9',
-  paperLo: '#DCE1E7',
-  rule: '#C3CAD2',
-  ink: '#0F1720',
-  ink2: '#26344A',
-  graphite: '#4A5563',
-  stamp: '#D7263D',
-  stampInk: '#B01E33',
-  hl: '#FFD23F',
-  night: '#0B1220',
-  night2: '#131C2E',
-  nightRule: '#27334A',
-  moon: '#E6EAF0',
-  moon2: '#A3AEBF',
-  white: '#F7F9FB',
+  paper: '#F2F0F7',
+  paperHi: '#FFFFFF',
+  paperLo: '#E4E0EC',
+  rule: '#CBC5D6',
+  ink: '#1B1730',
+  ink2: '#3A3456',
+  graphite: '#5A5470',
+  stamp: '#C8102E',
+  stampInk: '#A50D26',
+  hl: '#FFCF33',
+  night: '#13163C',
+  night2: '#1D2150',
+  nightRule: '#363B72',
+  moon: '#ECEBF7',
+  moon2: '#B2B4D6',
+  white: '#FFFFFF',
 };
 
 export const FONTS = {
-  serif: "'Instrument Serif','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif",
-  sans: "'IBM Plex Sans','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
+  display: "'Passion One','Arial Narrow',Impact,sans-serif",
+  sans: "'Hanken Grotesk','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif",
   mono: "'IBM Plex Mono',ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace",
 };
 
@@ -52,14 +52,14 @@ export const FONTS = {
 export const RADIUS_SCALE = [0, 2];
 const RADIUS = { control: 0, container: 0 };
 
-const overlayShadow = '0 18px 40px -22px rgba(15,23,32,0.5)';
+const overlayShadow = '0 18px 40px -22px rgba(27,23,48,0.5)';
 
 export const casefileTheme = {
   palette: {
     mode: 'light',
     primary: { main: COLORS.ink, light: COLORS.ink2, dark: '#070B10', contrastText: COLORS.white },
     // The highlighter: verified, done, the one thing to look at.
-    secondary: { main: COLORS.hl, light: '#FFE07A', dark: '#E0B41F', contrastText: COLORS.ink },
+    secondary: { main: COLORS.hl, light: '#FFE28A', dark: '#E0B41F', contrastText: COLORS.ink },
     background: { default: COLORS.paper, paper: COLORS.paperHi },
     text: { primary: COLORS.ink, secondary: COLORS.graphite, disabled: '#8A94A3' },
     divider: COLORS.rule,
@@ -71,9 +71,9 @@ export const casefileTheme = {
   },
   typography: {
     fontFamily: FONTS.sans,
-    h1: { fontFamily: FONTS.serif, fontWeight: 400, fontSize: 'clamp(2.75rem, 1.8rem + 4.4vw, 5.5rem)', lineHeight: 0.95, letterSpacing: '-0.01em' },
-    h2: { fontFamily: FONTS.serif, fontWeight: 400, fontSize: 'clamp(2rem, 1.5rem + 2.4vw, 3.4rem)', lineHeight: 1, letterSpacing: '-0.005em' },
-    h3: { fontFamily: FONTS.serif, fontWeight: 400, fontSize: 'clamp(1.5rem, 1.3rem + 0.9vw, 2rem)', lineHeight: 1.1 },
+    h1: { fontFamily: FONTS.display, fontWeight: 400, fontSize: 'clamp(2.75rem, 1.8rem + 4.4vw, 5.5rem)', lineHeight: 0.95, letterSpacing: '-0.01em' },
+    h2: { fontFamily: FONTS.display, fontWeight: 400, fontSize: 'clamp(2rem, 1.5rem + 2.4vw, 3.4rem)', lineHeight: 1, letterSpacing: '-0.005em' },
+    h3: { fontFamily: FONTS.display, fontWeight: 400, fontSize: 'clamp(1.5rem, 1.3rem + 0.9vw, 2rem)', lineHeight: 1.1 },
     h4: { fontFamily: FONTS.sans, fontSize: 19, fontWeight: 600, lineHeight: 1.35 },
     h5: { fontFamily: FONTS.sans, fontSize: 17, fontWeight: 600, lineHeight: 1.45 },
     h6: { fontFamily: FONTS.sans, fontSize: 15, fontWeight: 600, lineHeight: 1.45 },
@@ -93,7 +93,7 @@ export const casefileTheme = {
       styleOverrides: {
         root: { borderRadius: 0, minHeight: 44, paddingInline: 18 },
         contained: { backgroundColor: COLORS.ink, color: COLORS.white, '&:hover': { backgroundColor: COLORS.ink2 } },
-        outlined: { border: `1.5px solid ${COLORS.ink}`, color: COLORS.ink, '&:hover': { border: `1.5px solid ${COLORS.ink}`, backgroundColor: 'rgba(15,23,32,0.07)' } },
+        outlined: { border: `1.5px solid ${COLORS.ink}`, color: COLORS.ink, '&:hover': { border: `1.5px solid ${COLORS.ink}`, backgroundColor: 'rgba(27,23,48,0.07)' } },
         text: { color: COLORS.ink, textDecoration: 'underline', textUnderlineOffset: 4, '&:hover': { backgroundColor: 'transparent', textDecorationThickness: 2 } },
       },
     },
@@ -128,7 +128,7 @@ export const casefileTheme = {
     colors: COLORS,
     fonts: FONTS,
     codeFont: FONTS.mono,
-    displayFont: FONTS.serif,
+    displayFont: FONTS.display,
     radius: RADIUS,
     // A figure's recessive series - the option nobody chose.
     chart: { baseline: '#8A94A3' },

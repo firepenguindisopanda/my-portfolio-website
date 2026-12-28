@@ -1,6 +1,4 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Flip } from 'gsap/Flip';
 import { useGSAP } from '@gsap/react';
 
 /**
@@ -8,10 +6,10 @@ import { useGSAP } from '@gsap/react';
  * rather than from 'gsap', so plugin registration cannot be forgotten and the
  * test environment (jsdom) only has to survive this file once.
  *
- * Flip is here for one job: when the project filter changes, cards that stay
- * visible travel to their new cells instead of jumping there.
+ * This file is in the bundle every page loads, so it has the core only. The
+ * plugins that a few pages use are in gsapScroll.js.
  */
-gsap.registerPlugin(ScrollTrigger, Flip, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 /**
  * jsdom has no real animation frame loop, so a `from` tween would leave
@@ -31,4 +29,4 @@ export const canHover = () =>
   typeof window.matchMedia === 'function' &&
   window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-export { gsap, ScrollTrigger, Flip, useGSAP };
+export { gsap, useGSAP };

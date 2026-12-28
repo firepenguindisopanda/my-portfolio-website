@@ -18,7 +18,7 @@ describe('ProjectDetail navigation and scroll state', () => {
     vi.clearAllMocks();
   });
 
-  test('Back to all projects navigates home and scrolls to the project index', async () => {
+  test('Back to all projects goes to the project index', async () => {
     const mockNavigate = vi.fn();
     router.useNavigate.mockImplementation(() => mockNavigate);
     router.useLocation.mockImplementation(() => ({ pathname: '/projects/ai-pitchdeck-generator', state: {} }));
@@ -42,7 +42,7 @@ describe('ProjectDetail navigation and scroll state', () => {
     fireEvent.click(backButton);
     // The label promises every project, so the click must always land on the
     // index rather than wherever history came from.
-    expect(mockNavigate).toHaveBeenCalledWith('/', { state: { scrollTo: 'index' } });
+    expect(mockNavigate).toHaveBeenCalledWith('/work');
   });
 
   test('the case-study footer offers a previous and a next write-up', async () => {

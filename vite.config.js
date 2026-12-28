@@ -10,6 +10,8 @@ export default defineConfig({
   ],
   build: {
     outDir: 'build',
+    // Lets scripts/generate-seo.mjs find the home page's files, to preload them.
+    manifest: true,
     chunkSizeWarningLimit: 1500,
   },
   optimizeDeps: {
